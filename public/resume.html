@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charuka Herath - Resume</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #0f172a;
+            --text: #334155;
+            --text-light: #64748b;
+            --accent: #0ea5e9;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.5;
+            background: #f8fafc;
+            font-size: 11pt;
+        }
+
+        /* A4 Print Layout */
+        .page {
+            background: white;
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 2rem auto;
+            padding: 20mm 20mm;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .page {
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                max-width: none;
+                min-height: auto;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 24pt;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            color: var(--accent);
+            font-size: 14pt;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            font-size: 10pt;
+            color: var(--text-light);
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 13pt;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        /* Career Objective */
+        .objective {
+            text-align: justify;
+            font-size: 10.5pt;
+        }
+
+        /* Generic Item (Education, Experience) */
+        .item {
+            margin-bottom: 12px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 3px;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 11pt;
+        }
+
+        .item-date {
+            font-size: 10pt;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .item-subtitle {
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 10.5pt;
+            margin-bottom: 4px;
+        }
+
+        /* Lists */
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 4px;
+            font-size: 10.5pt;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        .skill-row {
+            display: flex;
+        }
+
+        .skill-category {
+            font-weight: 600;
+            width: 170px;
+            flex-shrink: 0;
+            color: var(--primary);
+        }
+
+        .skill-list {
+            flex-grow: 1;
+        }
+
+        /* Projects */
+        .project-item {
+            margin-bottom: 12px;
+        }
+
+        /* References */
+        .references-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .ref-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .ref-details {
+            font-size: 10pt;
+            color: var(--text-light);
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"></path></svg>
+        Print / Save as PDF
+    </button>
+
+    <div class="page">
+        <header>
+            <h1>Charuka Herath</h1>
+            <div class="title">Full-Stack Developer (MERN)</div>
+            <div class="contact-info">
+                <span><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg> <a href="mailto:herathcwh@gmail.com">herathcwh@gmail.com</a></span>
+                <span><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg> +94-76-911-8050</span>
+                <span><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"></path></svg> <a href="https://github.com/Charuz1" target="_blank">github.com/Charuz1</a></span>
+                <span><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg> <a href="https://linkedin.com/in/charuka-herath-503122354" target="_blank">linkedin.com/in/charuka-herath-503122354</a></span>
+                <span><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg> Kurunegala, Sri Lanka</span>
+            </div>
+        </header>
+
+        <section>
+            <h2>Career Objective</h2>
+            <p class="objective">
+                Motivated Full-Stack Developer specializing in the MERN stack (MongoDB, Express.js, React.js, Node.js), with a strong foundation in building scalable, responsive, and user-centric web applications. Experienced in developing end-to-end systems including RESTful APIs, interactive dashboards, gamified learning platforms, and progressive web apps. Proficient in UI/UX design using Figma and Tailwind CSS, and passionate about delivering clean, efficient code and intuitive digital experiences. Eager to contribute to innovative development teams and grow as a software professional in a dynamic, real-world environment.
+            </p>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="item">
+                <div class="item-header">
+                    <div class="item-title">BICT (Honors) Degree - (Undergraduate)</div>
+                    <div class="item-date">July 2021 – Present</div>
+                </div>
+                <div class="item-subtitle">Department of ICT, Faculty of Technological Studies, University of Vavuniya</div>
+            </div>
+            
+            <div class="item">
+                <div class="item-header">
+                    <div class="item-title">G.C.E. Advanced Level – Bio System Technology</div>
+                    <div class="item-date">2019 – 2021</div>
+                </div>
+                <div class="item-subtitle">Mahasen National School, Kurunegala</div>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <div class="item-title">Diploma in Information & Communication Technology</div>
+                    <div class="item-date">November 2022</div>
+                </div>
+                <div class="item-subtitle">ICBT Campus | Final Grade: Distinction</div>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <div class="item-title">Diploma in English</div>
+                    <div class="item-date">November 2022</div>
+                </div>
+                <div class="item-subtitle">ICBT Campus | Final Grade: Pass</div>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <div class="item-title">Japanese Language NAT-TEST (Level 5 / 5Q) – JLPT N5 Equivalent</div>
+                    <div class="item-date">October 2023</div>
+                </div>
+                <div class="item-subtitle">The Japanese Language NAT-TEST Steering Committee</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-row">
+                    <div class="skill-category">Programming Languages:</div>
+                    <div class="skill-list">C, C++, Java, JavaScript, Python, C#</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-category">Web Development:</div>
+                    <div class="skill-list">HTML, CSS, React.js, Node.js, Express.js, Tailwind CSS</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-category">Databases:</div>
+                    <div class="skill-list">MongoDB, MySQL</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-category">Design Tools:</div>
+                    <div class="skill-list">Figma, Canva, Photoshop, AutoCAD</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-category">Embedded & Electronics:</div>
+                    <div class="skill-list">Keil, Proteus, ns3</div>
+                </div>
+                <div class="skill-row">
+                    <div class="skill-category">Version Control & Tools:</div>
+                    <div class="skill-list">Git, GitHub, Tally Prime</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            
+            <div class="project-item">
+                <div class="item-header">
+                    <div class="item-title">NihonGO – Japanese Learning Website</div>
+                    <div class="item-date">Jan 2026 – Feb 2026</div>
+                </div>
+                <div class="item-subtitle">ICT Expo Project | Full-Stack Developer & UI/UX Designer</div>
+                <ul>
+                    <li>Designed and developed a gamified Japanese language learning web application for students preparing for the N5 level proficiency exam.</li>
+                    <li>Implemented core functionalities using the MERN stack (MongoDB, Express, React, Node.js) with responsive Tailwind CSS interfaces, interactive quiz features, and progress tracking dashboards.</li>
+                </ul>
+            </div>
+
+            <div class="project-item">
+                <div class="item-header">
+                    <div class="item-title">Personal Portfolio Website</div>
+                    <div class="item-date">January 2026</div>
+                </div>
+                <ul>
+                    <li>Architected and deployed a highly responsive personal portfolio web application to showcase professional developer skills, technical projects, and UI/UX design concepts.</li>
+                    <li>Built with React, Tailwind CSS, and optimized as a Progressive Web App (PWA) for mobile performance.</li>
+                </ul>
+            </div>
+
+            <div class="project-item">
+                <div class="item-header">
+                    <div class="item-title">Life Vault – Personal Dashboard Application</div>
+                </div>
+                <div class="item-subtitle">Full-Stack Developer & UI/UX Designer</div>
+                <ul>
+                    <li>Developed a comprehensive personal dashboard to securely manage, organize, and track daily activities, goals, and digital assets.</li>
+                    <li>Built using MongoDB, Express.js, React, and Node.js; optimized state management for a high-performance SPA with user authentication and seamless API integration.</li>
+                </ul>
+            </div>
+
+            <div class="project-item">
+                <div class="item-header">
+                    <div class="item-title">Book Recommendation Application</div>
+                </div>
+                <div class="item-subtitle">Full-Stack Developer & UI/UX Designer</div>
+                <ul>
+                    <li>Developed a dynamic book recommendation web application that analyzes user reading preferences and suggests tailored literary titles.</li>
+                    <li>Built and integrated RESTful APIs; designed clean UI using React and Tailwind CSS with seamless search and filter functionality.</li>
+                </ul>
+            </div>
+
+            <div class="project-item">
+                <div class="item-header">
+                    <div class="item-title">Real-Time Weather Website</div>
+                </div>
+                <div class="item-subtitle">Front-End Developer</div>
+                <ul>
+                    <li>Designed and engineered a responsive live weather forecasting web app providing real-time atmospheric data including temperature, humidity, and forecasts.</li>
+                    <li>Integrated a third-party Weather API using JavaScript/React async functions; styled with Tailwind CSS with dynamic visual indicators.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Volunteer Experience</h2>
+            <div class="item">
+                <div class="item-header">
+                    <div class="item-title">IEEE Student Branch of University of Vavuniya</div>
+                    <div class="item-date">2025</div>
+                </div>
+                <div class="item-subtitle">Design Lead, IEEE WIE</div>
+                <ul>
+                    <li>Led design operations for the 'Unstoppable Her' event; ensured high-quality visual content and branding consistency across student branch activities.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <div class="item-title">Leo Club of University of Vavuniya</div>
+                    <div class="item-date">2025</div>
+                </div>
+                <div class="item-subtitle">Member, Editing Panel</div>
+                <ul>
+                    <li>Contributed to club media, documentation, and official publications; created layout structures and media assets to enhance the club's digital presence.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Language Proficiencies</h2>
+            <div class="item">
+                <div class="item-title" style="font-weight: 500;">English &nbsp;|&nbsp; Japanese (JLPT N5 Equivalent) &nbsp;|&nbsp; Tamil</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>References</h2>
+            <div class="references-grid">
+                <div>
+                    <div class="ref-name">Ms. P. Vithuckshika</div>
+                    <div class="ref-details">
+                        Lecturer (Probationary), BSc (Hons) Computer Science<br>
+                        University of Vavuniya<br>
+                        <a href="mailto:vithuckshiha@vau.ac.lk">vithuckshiha@vau.ac.lk</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="ref-name">Mr. R. Ravichandran</div>
+                    <div class="ref-details">
+                        Lecturer (Probationary), BICT (Hons) Games & Animation<br>
+                        University of Vavuniya<br>
+                        <a href="mailto:ravee@vau.ac.lk">ravee@vau.ac.lk</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
